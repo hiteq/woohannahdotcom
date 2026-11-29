@@ -22,9 +22,8 @@ pnpm-debug.log*
 # Astro
 .astro/
 
-# generated from content/private/Images during local/build sync
-public/Images/20??,*/
-public/Images/**/*_MD5.*
+# generated from content/Images and content/private/Images during local/build sync
+public/Images/
 
 # local editor workspace state
 content/.obsidian/workspace.json
