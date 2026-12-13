@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro"
+import ImagePlaceholder from "../../components/ImagePlaceholder.astro"
 import { loadAllContent, sortByDateDesc, groupWorksBySeries } from "../../lib/content"
 import { breadcrumbSchema, collectionPageSchema, entryListItem } from "../../lib/seo"
 
@@ -46,9 +47,7 @@ const base = baseRaw.endsWith("/") ? baseRaw : `${baseRaw}/`
               fetchpriority={index === 0 ? "high" : "auto"}
             />
           ) : (
-            <div class="w-full h-full flex items-center justify-center text-zinc-400">
-              No image
-            </div>
+            <ImagePlaceholder label="Woo Hannah" title={w.title} year={w.year} />
           )}
         </div>
         <h3 class="font-medium text-zinc-900 group-hover:text-zinc-600 transition-colors">
