@@ -108,7 +108,7 @@ if (smallCount > 0 && smallCount % 3 === 1) {
       const cardContent = (
         <>
           {item.thumbnail ? (
-            <img src={item.thumbnail} alt={item.title} class="press-card-img" loading="lazy" />
+            <img src={item.thumbnail} alt={item.title} class="press-card-img" loading="lazy" referrerpolicy="no-referrer" />
           ) : (
             <div class="press-card-empty">
               {item.hasVideo ? (

@@ -19,10 +19,7 @@ const { label = "Upcoming", title, year } = Astro.props
       {label}
     </span>
     {title && (
-      <span
-        class="text-2xl italic leading-snug text-zinc-700 md:text-3xl"
-        style="font-family: var(--font-display)"
-      >
+      <span class="text-2xl font-medium leading-snug tracking-tight text-zinc-700 md:text-3xl">
         {title}
       </span>
     )}

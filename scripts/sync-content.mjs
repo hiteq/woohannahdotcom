@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 const repoRoot = process.cwd();
 const contentImages = path.join(repoRoot, "content", "Images");
 const privateImages = path.join(repoRoot, "content", "private", "Images");
+const publicImages = path.join(repoRoot, "content", "public", "Images");
 const targetImages = path.join(process.cwd(), "public", "Images");
 
 export function isFileUpToDate(srcStat, dstStat) {
@@ -52,6 +53,13 @@ export async function syncContentImages({ src = contentImages, privateSrc = priv
     // They are rewritten to /Images at render time, so referenced assets need
     // to exist under public/Images as well.
     await copyDir(privateSrc, dst);
+  } catch (err) {
+    if (err?.code !== "ENOENT") throw err;
+  }
+  try {
+    // Obsidian drops some public assets under content/public/Images
+    // (e.g. Press images); they are referenced as /Images/... too.
+    await copyDir(publicImages, dst);
   } catch (err) {
     if (err?.code !== "ENOENT") throw err;
   }
